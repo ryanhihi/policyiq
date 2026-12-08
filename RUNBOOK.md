@@ -7,7 +7,7 @@ Exact commands, in order. Everything here was verified against
 Open a PowerShell window and leave it open.
 
 ```powershell
-cd C:\Users\willb\AI\Projects\wxo
+cd policyiq
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -69,7 +69,7 @@ later.**
 Copy both values somewhere you can paste from.
 
 **Do not paste the API key into any file in this repo.** The ADK stores it in
-`C:\Users\willb\.cache\orchestrate\credentials.yaml`, outside the project, and
+`%USERPROFILE%\.cache\orchestrate\credentials.yaml`, outside the project, and
 that is where it should stay.
 
 ---
