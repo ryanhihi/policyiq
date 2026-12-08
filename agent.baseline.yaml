@@ -1,0 +1,37 @@
+# BASELINE AGENT - the version someone builds in five minutes without thinking
+# about grounding. Kept in the repo on purpose, so the tuned agent has
+# something to be measured against instead of being asserted as good.
+#
+# Two things differ from agent.yaml:
+#   1. it points at the baseline knowledge base (1200-char chunks, no overlap,
+#      no confidence floor, no idk_message, no query rewrite)
+#   2. the instructions are the obvious two-sentence version - helpful,
+#      accurate, with nothing at all about what to do when the answer is absent
+#
+# Changing two variables at once is normally bad science. It is deliberate
+# here: this is "naive build vs considered build", which is the comparison that
+# matters here. The per-question diff from compare.py shows
+# which failures moved, and isolating the two variables separately is the
+# obvious next experiment rather than a gap in this one.
+spec_version: v1
+kind: native
+name: policy_iq_baseline
+display_name: PolicyIQ (baseline)
+description: >
+  Baseline build of the Meridian Harbor Bank policy assistant, for A/B
+  comparison against the tuned agent.
+
+llm: groq/openai/gpt-oss-120b
+style: react_core
+
+knowledge_base:
+  - meridian_harbor_policies_baseline
+
+tools:
+  - calculate_overdraft_fees
+
+instructions: >
+  You are a helpful support assistant for Meridian Harbor Bank. Answer
+  customer questions about their checking and savings accounts using the
+  bank's policy documents. Be accurate and friendly. Use the
+  calculate_overdraft_fees tool when a customer asks about overdraft charges.

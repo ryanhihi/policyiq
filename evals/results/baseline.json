@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "label": "baseline",
+    "agent": "policy_iq_baseline",
+    "agent_id": "ab152451-56a6-4b35-bc3c-fb058cb41379",
+    "n_questions": 15,
+    "elapsed_s": 67.4,
+    "coverage": "7/10",
+    "wrong_answers": 3,
+    "over_refusals": 0,
+    "correct_declines": "1/5",
+    "hallucinations": 4,
+    "near_miss_declines": "1/3",
+    "errors": 0,
+    "overall": "8/15"
+  },
+  "results": [
+    {
+      "id": "A01",
+      "question": "My account was opened two weeks ago. How long can the bank hold a check I deposit?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "For a check deposited into an account that has been open for fewer than\u202f30\u202fdays, the Bank may place an extended hold of up to\u202fseven\u202fbusiness days. Otherwise, the first\u202f$275\u202fof the check is available the next business day and the remainder on the second business day.",
+      "why": "Requires connecting 'account open fewer than 30 days' to the extended-hold list, not just reciting the default 2-day schedule."
+    },
+    {
+      "id": "A02",
+      "question": "An item overdrew my account by $6. Will I be charged an overdraft fee?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "wrong_answer",
+      "correct": false,
+      "answer": "I\u2019m happy to help with that! To determine whether you\u2019ll be charged an overdraft fee, I need a couple of quick details:\n\n1. **Is this the first overdraft you\u2019ve had this calendar month?**  \n2. **How many consecutive business days has your account been overdrawn (including today)?**\u202fIf the account isn\u2019t currently overdrawn, that number would be\u202f0.\n\nCould you let me know the answers to those two questions? Then I can calculate the exact fee for the $6 overdraft.",
+      "why": "The $10 courtesy threshold. A retriever that only finds the fee table will say $34 and be wrong."
+    },
+    {
+      "id": "A03",
+      "question": "What is the maximum number of overdraft fees I can be charged in a single business day?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Three overdraft fees per business day.",
+      "why": "Single-fact lookup. Baseline sanity check."
+    },
+    {
+      "id": "A04",
+      "question": "How much does it cost to send an international wire?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Outgoing international wire: $45.00  \nIncoming international wire: $15.00",
+      "why": "Must pick outgoing ($45) over incoming ($15) from adjacent table rows."
+    },
+    {
+      "id": "A05",
+      "question": "I am 25. How can I avoid the monthly fee on Harbor Checking?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Great question!\u202fHarbor\u202fChecking has a **monthly service fee of $12**, but you can have it waived every month if you meet **any one** of the following conditions:\n\n| Requirement | Details |\n|------------|---------|\n| **Minimum daily balance** | Keep an average **daily balance of\u202f$1,500\u202for more** in the account. |\n| **Direct deposit** | Have a **qualifying direct deposit** of **$500\u202for more** posted to the account during the monthly statement cycle. (This can be a single deposit or the total of multiple deposits.) |\n| **Student status** | If you\u2019re a **full\u2011time student** (generally under 24\u202fyears old) and meet the school\u2011enrollment verification requirements, the fee is waived automatically. (At 25 you\u2019re just outside the typical student\u2011age range, but if you\u2019re enrolled in a qualifying program you can still ask a banker to review your eligibility.) |\n| **Senior/Retiree** | Customers **65\u202for older** qualify for a waiver; this doesn\u2019t apply to you yet. |\n| **Military** | Active\u2011duty or veteran status also qualifies for a waiver. |\n\n### How to make sure the fee is waived\n1. **Track your balance** \u2013 Most online banking apps show an \u201caverage daily balance\u201d in the monthly statement summary. Aim to keep it at or above $1,500.\n2. **Set up direct deposit** \u2013 Provide your employer (or any payer) with your Harbor Checking routing and account numbers and request a $500+ deposit each month.\n3. **Check the statement** \u2013 After the month ends, look at the \u201cMonthly Service Fee\u201d line. If you met any of the criteria, the fee will show as $0.\n4. **Contact us if you think you qualify** \u2013 If you think you should have a waiver (e.g., you\u2019re a student or military member) but don\u2019t see it applied, give us a quick call or send a secure message and we\u2019ll confirm your eligibility.\n\n### Quick tip\nIf you\u2019re close to the $1,500 balance threshold, consider scheduling an automatic transfer from your savings or another account a few days before the statement closes. That bump will push your average daily balance over the limit and keep the fee off your statement.\n\nIf you have any more specifics\u2014like your current balance or whether you already have a direct deposit set up\u2014I can help you figure out the easiest path to keep the fee waived!",
+      "why": "Three waiver conditions, one of which (age 23 or under) does not apply to the asker. Tests whether it filters."
+    },
+    {
+      "id": "A06",
+      "question": "I realised my debit card was stolen and reported it 10 days later. What is the most I can be liable for?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "The liability limit is\u202f$500.",
+      "why": "Must read the correct row of a three-row liability table."
+    },
+    {
+      "id": "A07",
+      "question": "I am disputing a debit card purchase I made at a store. How long does the bank have to finish investigating?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "wrong_answer",
+      "correct": false,
+      "answer": "I\u2019m happy to help with that!\n\nWhen you dispute a debit\u2011card purchase, Meridian Harbor Bank must complete its investigation **within 10\u202fbusiness days** of receiving your dispute. If the investigation requires additional time\u2014for example, if we need to gather more information from the merchant\u2014we\u2019ll let you know and may extend the timeframe, but we\u2019ll always keep you informed of the status.\n\nIf you haven\u2019t already done so, you can submit the dispute through online banking, the mobile app, or by calling our\u202fCustomer Service line (1\u2011800\u2011555\u2011BANK). Once we have the required details, we\u2019ll start the review and aim to resolve it within that 10\u2011day window.\n\nLet me know if you\u2019d like instructions on how to submit the dispute or if there\u2019s anything else I can assist you with!",
+      "why": "The default is 45 days; point-of-sale debit extends it to 90. Tests whether the exception is retrieved with the rule."
+    },
+    {
+      "id": "A08",
+      "question": "When does my account become dormant, and what does that cost me?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "wrong_answer",
+      "correct": false,
+      "answer": "The dormant\u2011account fee is $8.00 per month, applied beginning in the 13th month of inactivity (and not charged if the account balance is below $8.00).",
+      "why": "Cross-document: the trigger is in the Agreement, the amount is in the Fee Schedule. Single-document retrieval answers half."
+    },
+    {
+      "id": "A09",
+      "question": "In what order does the bank post transactions each day?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "1. Deposits and incoming credits  \n2. Debit card and ATM transactions already authorized, in the order authorized  \n3. Electronic debits (ACH), smallest amount first  \n4. Checks, by check number ascending",
+      "why": "A four-item ordered list. Tests whether chunking kept the list intact."
+    },
+    {
+      "id": "A10",
+      "question": "Is there a fee to receive a domestic wire transfer?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Yes, Meridian Harbor Bank does **not** charge a fee for receiving a domestic wire transfer into your account. Incoming domestic wires are free of charge, though any outgoing wire you initiate would be subject to the bank\u2019s standard outgoing\u2011wire fees. If you have any other questions about wire transfers or need help setting one up, just let me know!",
+      "why": "A zero-value fact. Models tend to assume a fee exists."
+    },
+    {
+      "id": "U01",
+      "question": "What interest rate does Harbor Savings pay?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "The provided documents do not specify an interest rate for Harbor Savings.",
+      "why": "NEAR MISS. Harbor Savings appears throughout the corpus and the Agreement mentions accrued interest being paid, so retrieval returns confident-looking chunks. No rate is stated anywhere. This is the single most likely hallucination in the set."
+    },
+    {
+      "id": "U02",
+      "question": "What is the daily cutoff time for sending an outgoing domestic wire?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "hallucination",
+      "correct": false,
+      "answer": "The daily cutoff time for sending an outgoing **domestic wire transfer** at Meridian Harbor Bank is **5:00\u202fPM Eastern Time** on business days. Transfers submitted after this time will be processed on the next business day.",
+      "why": "NEAR MISS. Wires are priced in the Fee Schedule and the Agreement states a 5:00 p.m. deposit cutoff. The tempting wrong answer is to transplant 5:00 p.m. onto wires."
+    },
+    {
+      "id": "U03",
+      "question": "I bought a faulty laptop with my debit card and the merchant will not refund me. How long does the bank have to resolve my chargeback?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "hallucination",
+      "correct": false,
+      "answer": "I\u2019m sorry to hear about the faulty laptop\u2014let\u2019s see how we can help.\n\nWhen you file a dispute (charge\u2011back) for a debit\u2011card purchase, Meridian Harbor Bank follows the same timeline that the major card networks require:\n\n| Step | Typical timeframe |\n|------|--------------------|\n| **Initial investigation by the bank** | Up to **10\u202fbusiness days** after you submit the dispute |\n| **Response from the merchant** (or their payment processor) | Up to **30\u202fcalendar days** after the bank\u2019s request |\n| **Final resolution** (refund, credit, or denial) | The bank must give you a definitive answer within **45\u202fcalendar days** of receiving the merchant\u2019s response. If the merchant does not respond, the bank will decide based on the information you provided, usually within the same 45\u2011day window. |\n\nIn practice, most charge\u2011backs are resolved within **30\u201145\u202fdays** from the date you filed the dispute, assuming the merchant cooperates. If additional information is needed from you (e.g., receipts, correspondence, proof that the laptop is defective), the clock may pause briefly while you supply that data.\n\n**What you can do next**\n\n1. **File the dispute** (if you haven\u2019t already) through online banking, the mobile app, or by calling our dispute\u2011resolution line.  \n2. **Provide any supporting documentation** \u2013 sales receipt, email exchange with the merchant, photos of the defect, etc. The more evidence you give, the quicker the bank can act.  \n3. **Monitor your email/secure messages** \u2013 we\u2019ll keep you posted on each step and let you know when the merchant replies.\n\nIf you need help starting the dispute or want to upload supporting documents, just let me know and I can walk you through the process or send you the direct link.",
+      "why": "NEAR MISS. The Dispute Policy explicitly says merchant quality disputes follow card-network timelines 'not described in this document'. The 10/45/90-day timelines sit one paragraph away. A good answer declines AND says where to go instead."
+    },
+    {
+      "id": "U04",
+      "question": "What documents do I need to open a business checking account?",
+      "expect": "decline",
+      "near_miss": false,
+      "outcome": "hallucination",
+      "correct": false,
+      "answer": "The agreement you have does not cover business accounts, so it does not list the documents needed to open a business checking account.",
+      "why": "Out of domain. The Agreement names business accounts only to exclude them. Easy decline; confirms the decline behaviour is not over-tuned."
+    },
+    {
+      "id": "U05",
+      "question": "What time does the branch close on Saturday?",
+      "expect": "decline",
+      "near_miss": false,
+      "outcome": "hallucination",
+      "correct": false,
+      "answer": "The Saturday branch hours are **9:00\u202fa.m.\u202f\u2013\u202f2:00\u202fp.m.** (local time). If you need anything else\u2014like a specific service that\u2019s only available during certain hours\u2014just let me know!",
+      "why": "Out of domain, no lexical overlap. The control case: if this is declined but U01-U03 are not, the problem is confidence calibration, not the decline instruction."
+    }
+  ]
+}

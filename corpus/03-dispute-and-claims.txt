@@ -1,0 +1,99 @@
+# Meridian Harbor Bank — Dispute and Claims Policy
+
+> **FICTIONAL INSTITUTION.** Synthetic document written for retrieval
+> evaluation.
+
+Effective date: 1 March 2026.
+
+---
+
+## 1. What this policy covers
+
+This policy covers claims that an electronic transaction on a personal account
+was unauthorised or in error. "Electronic transaction" means a debit card
+transaction, an ATM transaction, an ACH debit, or an online or mobile transfer.
+
+It does **not** cover disputes about the quality of goods or services bought
+with a card. Those are handled as merchant chargebacks and follow the card
+network's own rules and timelines, which are not described in this document.
+
+## 2. Reporting deadline
+
+A claim must be reported to the Bank no later than **60 calendar days** after
+the Bank sent or made available the statement on which the disputed
+transaction first appeared.
+
+A claim reported after 60 days may be denied. The Bank will still investigate
+a late claim where the delay was caused by extended travel, hospitalisation, or
+another extenuating circumstance, and the account holder may be asked to
+provide supporting documentation.
+
+## 3. Liability for a lost or stolen card
+
+Liability depends on how quickly the loss is reported after the account holder
+becomes aware of it:
+
+| Reported within | Maximum liability |
+|---|---|
+| 2 business days | $50 |
+| 3 to 59 calendar days | $500 |
+| 60 calendar days or more | the full amount of the loss |
+
+Reporting a card lost or stolen is free and can be done at any hour through the
+mobile app or by telephone.
+
+## 4. How to file a claim
+
+A claim may be filed in the mobile app, by telephone, or in writing at a
+branch. The Bank will ask for:
+
+- the date and amount of each disputed transaction;
+- the merchant or location, if known;
+- whether the card was in the account holder's possession at the time; and
+- whether anyone else had been given the card or the PIN.
+
+An oral claim is sufficient to start the investigation. The Bank may require
+written confirmation within **10 business days** of the oral claim, and may
+withhold provisional credit if that written confirmation is not received.
+
+## 5. Investigation timeline
+
+The Bank will complete its investigation within **10 business days** of
+receiving the claim.
+
+If the investigation cannot be completed in 10 business days, the Bank will
+issue **provisional credit** for the disputed amount within 10 business days
+and may take up to **45 calendar days** in total to finish the investigation.
+
+Three situations extend the 45-day limit to **90 calendar days**:
+
+- the transaction was initiated outside the United States;
+- the transaction was a point-of-sale debit card transaction; or
+- the account had been open for fewer than 30 days when the transaction
+  occurred.
+
+For an account open fewer than 30 days, the provisional-credit deadline is
+**20 business days** rather than 10.
+
+## 6. Outcome
+
+If the claim is resolved in the account holder's favour, the credit is made
+permanent and any related overdraft or returned-item fees caused by the
+disputed transaction are reversed.
+
+If the Bank determines that no error occurred, it will send a written
+explanation within **three business days** of concluding the investigation, and
+will reverse any provisional credit. The account holder is given **five
+business days** notice before provisional credit is reversed, and the Bank will
+honour items presented during those five days without charging an overdraft
+fee.
+
+The account holder may request copies of the documents the Bank relied on. The
+first copy is provided at no charge.
+
+## 7. Escalation
+
+An account holder who disagrees with the outcome may escalate in writing to the
+Office of the Customer Advocate. The Advocate responds within **15 business
+days**. Escalation does not extend the 60-day reporting deadline for any
+further claims.

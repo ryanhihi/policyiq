@@ -1,0 +1,82 @@
+spec_version: v1
+kind: knowledge_base
+name: meridian_harbor_policies
+description: >
+  Meridian Harbor Bank personal banking policies: the Deposit Account
+  Agreement, the Personal Account Fee Schedule, and the Dispute and Claims
+  Policy, all effective 1 March 2026. Covers opening an account, funds
+  availability and holds, overdrafts and overdraft fees, posting order,
+  dormant accounts, account closure, every published fee amount, lost-card
+  liability, and the timeline for disputing an electronic transaction.
+  Does NOT cover business accounts, trust accounts, custodial accounts for
+  minors, merchant chargebacks, interest rates, branch hours, or mortgage and
+  credit card products.
+
+documents:
+  - corpus/01-account-agreement.txt
+  - corpus/02-fee-schedule.txt
+  - corpus/03-dispute-and-claims.txt
+
+# --- retrieval ---------------------------------------------------------------
+# chunk_size 400 / overlap 80 is a deliberate choice, and the reason is NOT
+# the obvious one. Short version below.
+#
+# The obvious argument is that the corpus is dense numbered clauses, so large
+# chunks blur the specific fact into the section's general topic. Plausible,
+# and learn/retrieval_lab.py says it is WRONG on this corpus: 1200/0 retrieves
+# better (MRR 0.883 vs 0.800, coverage tied at 1.000).
+#
+# That result is uninformative, not a reason to change the setting. At 1200
+# this 13 KB corpus is only 12 chunks, so retrieving 5 hands the model 42% of
+# everything. Retrieval cannot fail at that ratio - the experiment measures
+# the size of the corpus, not whether the chunks are good.
+#
+# The real reason for 400 is context density: the model receives 15% of the
+# corpus instead of 42%. About a third as much irrelevant text to ignore, and
+# a third as much material to hallucinate from. That shows up in hallucination
+# rate, which evals/ measures end to end and the lab cannot see.
+#
+# The 80-character overlap (20%, costing 41 chunks instead of 34) does pay for
+# itself at a fixed chunk size: 400/0 loses coverage and one question outright.
+vector_index:
+  embeddings_model_name: ibm/slate-125m-english-rtrvr-v2
+  chunk_size: 400
+  chunk_overlap: 80
+  limit: 10
+
+# --- grounding ---------------------------------------------------------------
+# This block is the whole point of the exercise. Defaults here produce a
+# system that answers every question, which is the same thing as a system
+# you cannot trust on any question.
+conversational_search_tool:
+  generation:
+    enabled: true
+    # Retrieve 10 (limit above), pass only the best 5 to the model. The gap is
+    # deliberate: over-retrieve so recall is high, then narrow so the model is
+    # not reasoning over five irrelevant chunks it feels obliged to use.
+    max_docs_passed_to_llm: 5
+    generated_response_length: Concise
+    idk_message: >
+      I could not find that in Meridian Harbor Bank's published policies. I can
+      answer questions about personal checking and savings accounts - fees,
+      overdrafts, deposit holds, account closure, and disputing a transaction.
+      For anything else, please contact the bank directly so you get an
+      authoritative answer rather than a guess from me.
+    display_text_no_results_found: >
+      I could not find anything in the Meridian Harbor Bank policy documents
+      about that.
+  citations:
+    citation_title: Source policy
+    citations_shown: 3
+  # High, not the default. Raising this trades a few answerable questions for a
+  # large reduction in confident wrong answers. For a bank that is the correct
+  # direction to trade in: "I don't know, ask the bank" costs a phone call,
+  # a wrong fee amount costs a complaint.
+  confidence_thresholds:
+    retrieval_confidence_threshold: High
+    response_confidence_threshold: High
+  # "Will I get charged if I go over by six bucks?" does not embed near
+  # "courtesy threshold". Rewriting the query into policy vocabulary before
+  # retrieval is what closes that gap.
+  query_rewrite:
+    enabled: true

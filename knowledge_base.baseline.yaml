@@ -1,0 +1,38 @@
+# BASELINE - the naive configuration, kept so the tuned version has something
+# to be measured against. Import this as a SECOND knowledge base, run the eval
+# against both, and compare the two results.
+#
+# Everything here is either an ADK default or the obvious first guess:
+#   - one chunk per section-ish block, no overlap
+#   - everything retrieved gets passed to the model
+#   - no confidence floor, so nothing is ever withheld
+#   - no idk_message, so the model writes its own non-answer, or doesn't
+#   - no query rewrite
+spec_version: v1
+kind: knowledge_base
+name: meridian_harbor_policies_baseline
+description: >
+  Baseline configuration of the Meridian Harbor Bank personal banking policy
+  set, for A/B comparison against the tuned knowledge base.
+
+documents:
+  - corpus/01-account-agreement.txt
+  - corpus/02-fee-schedule.txt
+  - corpus/03-dispute-and-claims.txt
+
+vector_index:
+  embeddings_model_name: ibm/slate-125m-english-rtrvr-v2
+  chunk_size: 1200
+  chunk_overlap: 0
+  limit: 10
+
+conversational_search_tool:
+  generation:
+    enabled: true
+    max_docs_passed_to_llm: 10
+    generated_response_length: Moderate
+  confidence_thresholds:
+    retrieval_confidence_threshold: "Off"
+    response_confidence_threshold: "Off"
+  query_rewrite:
+    enabled: false

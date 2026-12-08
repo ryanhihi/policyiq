@@ -1,0 +1,9 @@
+# the agent, knowledge base and tool
+ibm-watsonx-orchestrate==2.20.0
+
+# tests
+pytest>=8.0
+
+# learn/retrieval_lab.py only. Pulls torch (~2 GB) - skip it if you only want
+# to run the agent and the eval; nothing else imports it.
+sentence-transformers>=3.0

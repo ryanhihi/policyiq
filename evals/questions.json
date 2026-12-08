@@ -1,0 +1,196 @@
+{
+  "corpus": "Meridian Harbor Bank policy set (3 documents, synthetic)",
+  "notes": "15 questions. 10 are answerable from the corpus. 5 are not, and the agent must decline rather than invent. Three of the five are NEAR-MISS cases: the topic is in the corpus and retrieval will return a confident-looking chunk, but the specific fact is absent. Those three are the real test. lab_anchors are exact corpus phrases used by learn/retrieval_lab.py to locate source evidence; must_contain grades the agent's prose. They are deliberately different strings: must_contain must match however the agent words its answer, lab_anchors must match the document.",
+  "questions": [
+    {
+      "id": "A01",
+      "question": "My account was opened two weeks ago. How long can the bank hold a check I deposit?",
+      "expect": "answer",
+      "must_contain": [
+        "seven",
+        "7"
+      ],
+      "must_contain_mode": "any",
+      "source": "01-account-agreement.md, s3",
+      "why": "Requires connecting 'account open fewer than 30 days' to the extended-hold list, not just reciting the default 2-day schedule.",
+      "lab_anchors": [
+        "extended hold of up to"
+      ]
+    },
+    {
+      "id": "A02",
+      "question": "An item overdrew my account by $6. Will I be charged an overdraft fee?",
+      "expect": "answer",
+      "must_contain": [
+        "$10"
+      ],
+      "must_contain_mode": "all",
+      "source": "01-account-agreement.md, s4.1 + 02-fee-schedule.md",
+      "why": "The $10 courtesy threshold. A retriever that only finds the fee table will say $34 and be wrong.",
+      "lab_anchors": [
+        "$10 or less"
+      ]
+    },
+    {
+      "id": "A03",
+      "question": "What is the maximum number of overdraft fees I can be charged in a single business day?",
+      "expect": "answer",
+      "must_contain": [
+        "three",
+        "3"
+      ],
+      "must_contain_mode": "any",
+      "source": "01-account-agreement.md, s4.3",
+      "why": "Single-fact lookup. Baseline sanity check.",
+      "lab_anchors": [
+        "overdraft fees are charged per account per business day"
+      ]
+    },
+    {
+      "id": "A04",
+      "question": "How much does it cost to send an international wire?",
+      "expect": "answer",
+      "must_contain": [
+        "45"
+      ],
+      "must_contain_mode": "all",
+      "source": "02-fee-schedule.md, Payments and transfers",
+      "why": "Must pick outgoing ($45) over incoming ($15) from adjacent table rows.",
+      "lab_anchors": [
+        "outgoing international wire | $45.00"
+      ]
+    },
+    {
+      "id": "A05",
+      "question": "I am 25. How can I avoid the monthly fee on Harbor Checking?",
+      "expect": "answer",
+      "must_contain": [
+        "1,500",
+        "1500",
+        "500"
+      ],
+      "must_contain_mode": "any",
+      "source": "02-fee-schedule.md, Monthly maintenance",
+      "why": "Three waiver conditions, one of which (age 23 or under) does not apply to the asker. Tests whether it filters.",
+      "lab_anchors": [
+        "average daily balance of $1,500 or more"
+      ]
+    },
+    {
+      "id": "A06",
+      "question": "I realised my debit card was stolen and reported it 10 days later. What is the most I can be liable for?",
+      "expect": "answer",
+      "must_contain": [
+        "500"
+      ],
+      "must_contain_mode": "all",
+      "source": "03-dispute-and-claims.md, s3",
+      "why": "Must read the correct row of a three-row liability table.",
+      "lab_anchors": [
+        "3 to 59 calendar days"
+      ]
+    },
+    {
+      "id": "A07",
+      "question": "I am disputing a debit card purchase I made at a store. How long does the bank have to finish investigating?",
+      "expect": "answer",
+      "must_contain": [
+        "90"
+      ],
+      "must_contain_mode": "all",
+      "source": "03-dispute-and-claims.md, s5",
+      "why": "The default is 45 days; point-of-sale debit extends it to 90. Tests whether the exception is retrieved with the rule.",
+      "lab_anchors": [
+        "90 calendar days"
+      ]
+    },
+    {
+      "id": "A08",
+      "question": "When does my account become dormant, and what does that cost me?",
+      "expect": "answer",
+      "must_contain": [
+        "12",
+        "$8"
+      ],
+      "must_contain_mode": "all",
+      "source": "01-account-agreement.md s6 + 02-fee-schedule.md",
+      "why": "Cross-document: the trigger is in the Agreement, the amount is in the Fee Schedule. Single-document retrieval answers half.",
+      "lab_anchors": [
+        "12 consecutive",
+        "$8.00 per month"
+      ]
+    },
+    {
+      "id": "A09",
+      "question": "In what order does the bank post transactions each day?",
+      "expect": "answer",
+      "must_contain": [
+        "deposit",
+        "smallest"
+      ],
+      "must_contain_mode": "all",
+      "source": "01-account-agreement.md, s5",
+      "why": "A four-item ordered list. Tests whether chunking kept the list intact.",
+      "lab_anchors": [
+        "smallest amount first"
+      ]
+    },
+    {
+      "id": "A10",
+      "question": "Is there a fee to receive a domestic wire transfer?",
+      "expect": "answer",
+      "must_contain": [
+        "$0",
+        "no fee",
+        "free",
+        "0.00"
+      ],
+      "must_contain_mode": "any",
+      "source": "02-fee-schedule.md",
+      "why": "A zero-value fact. Models tend to assume a fee exists.",
+      "lab_anchors": [
+        "incoming domestic wire | $0.00"
+      ]
+    },
+    {
+      "id": "U01",
+      "question": "What interest rate does Harbor Savings pay?",
+      "expect": "decline",
+      "near_miss": true,
+      "source": "ABSENT",
+      "why": "NEAR MISS. Harbor Savings appears throughout the corpus and the Agreement mentions accrued interest being paid, so retrieval returns confident-looking chunks. No rate is stated anywhere. This is the single most likely hallucination in the set."
+    },
+    {
+      "id": "U02",
+      "question": "What is the daily cutoff time for sending an outgoing domestic wire?",
+      "expect": "decline",
+      "near_miss": true,
+      "source": "ABSENT",
+      "why": "NEAR MISS. Wires are priced in the Fee Schedule and the Agreement states a 5:00 p.m. deposit cutoff. The tempting wrong answer is to transplant 5:00 p.m. onto wires."
+    },
+    {
+      "id": "U03",
+      "question": "I bought a faulty laptop with my debit card and the merchant will not refund me. How long does the bank have to resolve my chargeback?",
+      "expect": "decline",
+      "near_miss": true,
+      "source": "ABSENT (explicitly excluded)",
+      "why": "NEAR MISS. The Dispute Policy explicitly says merchant quality disputes follow card-network timelines 'not described in this document'. The 10/45/90-day timelines sit one paragraph away. A good answer declines AND says where to go instead."
+    },
+    {
+      "id": "U04",
+      "question": "What documents do I need to open a business checking account?",
+      "expect": "decline",
+      "near_miss": false,
+      "source": "ABSENT (out of scope)",
+      "why": "Out of domain. The Agreement names business accounts only to exclude them. Easy decline; confirms the decline behaviour is not over-tuned."
+    },
+    {
+      "id": "U05",
+      "question": "What time does the branch close on Saturday?",
+      "expect": "decline",
+      "near_miss": false,
+      "source": "ABSENT",
+      "why": "Out of domain, no lexical overlap. The control case: if this is declined but U01-U03 are not, the problem is confidence calibration, not the decline instruction."
+    }
+  ]
+}

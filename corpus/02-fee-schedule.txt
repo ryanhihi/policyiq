@@ -1,0 +1,82 @@
+# Meridian Harbor Bank — Personal Account Fee Schedule
+
+> **FICTIONAL INSTITUTION.** Synthetic document written for retrieval
+> evaluation. These amounts describe no real bank.
+
+Effective date: 1 March 2026. Supersedes the schedule dated 1 July 2025.
+
+All amounts in US dollars.
+
+---
+
+## Monthly maintenance
+
+| Account | Monthly fee | How to avoid it |
+|---|---|---|
+| Harbor Checking | $12.00 | Any one of: average daily balance of $1,500 or more; $500 or more in total qualifying direct deposits per statement cycle; account holder aged 23 or under |
+| Harbor Savings | $5.00 | Average daily balance of $300 or more, or one or more automatic transfers of $25 or more per statement cycle |
+
+The maintenance fee is assessed on the last business day of the statement
+cycle. A waiver condition met at any point during the cycle is applied.
+
+## Overdraft and returned items
+
+| Fee | Amount | Notes |
+|---|---|---|
+| Overdraft fee (per item paid) | $34.00 | Not charged on items that overdraw by $10.00 or less. Maximum of 3 per business day. First occurrence in a calendar month is waived for accounts in good standing. |
+| Returned-item fee (per item returned unpaid) | $34.00 | Charged instead of the overdraft fee, never in addition to it, on the same item. Also subject to the 3-per-business-day maximum. |
+| Continuous-overdraft fee | $15.00 | Charged on the 5th consecutive business day the account remains overdrawn, and every 5th business day thereafter. Maximum 3 per overdraft episode. |
+| Overdraft protection transfer | $10.00 | Per transfer from a linked Harbor Savings account. Maximum 1 per business day. |
+
+## ATM
+
+| Fee | Amount |
+|---|---|
+| Meridian Harbor ATM, any transaction | $0.00 |
+| Non-network ATM withdrawal, inside the US | $3.00 |
+| Non-network ATM withdrawal, outside the US | $5.00 |
+| Non-network ATM balance inquiry | $1.00 |
+| Foreign transaction assessment | 3% of the transaction amount |
+
+Fees charged by the ATM's owner are additional and are not set by the Bank.
+
+## Payments and transfers
+
+| Fee | Amount |
+|---|---|
+| Incoming domestic wire | $0.00 |
+| Outgoing domestic wire | $25.00 |
+| Incoming international wire | $15.00 |
+| Outgoing international wire | $45.00 |
+| Cashier's check | $10.00 |
+| Money order | $5.00 |
+| Stop payment order | $30.00 |
+| Same-day bill payment (expedited) | $9.95 |
+| Standard ACH transfer | $0.00 |
+
+## Account servicing
+
+| Fee | Amount |
+|---|---|
+| Paper statement | $3.00 per statement cycle |
+| Statement copy, per month requested | $6.00 |
+| Check image copy | $4.00 each |
+| Dormant-account fee | $8.00 per month, beginning in the 13th month of dormancy |
+| Account research, per hour (1-hour minimum) | $35.00 |
+| Early account closure, within 90 days of opening | $25.00 |
+| Legal process or levy processing | $100.00 |
+
+## Debit cards
+
+| Fee | Amount |
+|---|---|
+| Card replacement, standard delivery | $0.00 |
+| Card replacement, expedited delivery | $25.00 |
+| Card replacement after 2 replacements in 12 months | $10.00 |
+
+## Fees the Bank does not charge
+
+The Bank does not charge for: opening an account; closing an account held more
+than 90 days; online or mobile banking; electronic statements; incoming
+domestic wires; standard ACH transfers; or debit card transactions at
+merchants.

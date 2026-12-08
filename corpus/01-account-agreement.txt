@@ -1,0 +1,151 @@
+# Meridian Harbor Bank — Deposit Account Agreement
+
+> **FICTIONAL INSTITUTION.** This is a synthetic document written for
+> retrieval evaluation. Meridian Harbor Bank does not exist. No sentence in
+> this file describes any real bank's terms.
+
+Effective date: 1 March 2026. Version 4.2.
+
+---
+
+## 1. Scope
+
+This Agreement governs personal checking and personal savings accounts held at
+Meridian Harbor Bank ("the Bank"). By opening or continuing to use an account,
+the account holder accepts these terms.
+
+Business accounts, trust accounts, and custodial accounts for minors are
+governed by separate agreements and are **not** covered by this document.
+
+## 2. Opening an account
+
+To open a personal account, an applicant must:
+
+- be at least 18 years of age;
+- provide a government-issued photo identification;
+- provide a Taxpayer Identification Number or Social Security Number;
+- provide a residential street address (a post-office box alone is not
+  sufficient); and
+- fund the account within 30 calendar days of approval.
+
+The minimum opening deposit is **$25** for Harbor Checking and **$100** for
+Harbor Savings. If an approved account is not funded within 30 calendar days,
+the Bank will close the application and the applicant must reapply.
+
+## 3. Available balance and funds availability
+
+Deposits made at a branch or ATM before 5:00 p.m. local time on a business day
+are credited the same business day. Deposits made after 5:00 p.m., or on a
+weekend or Bank holiday, are credited on the next business day.
+
+The first **$275** of a check deposit is made available on the first business
+day after the deposit. The remainder is available on the **second** business
+day after the deposit.
+
+The Bank may place an extended hold of up to **seven** business days on a check
+deposit if any of the following applies:
+
+- the total of checks deposited on one day exceeds **$6,725**;
+- the account has been open for fewer than **30** calendar days;
+- the account has been overdrawn on **six or more** banking days in the
+  preceding six months; or
+- the Bank has reasonable cause to doubt collectibility.
+
+When an extended hold is placed, the Bank will notify the account holder in
+writing no later than the business day after the deposit and will state the
+date the funds will become available.
+
+## 4. Overdrafts
+
+An account is overdrawn when the available balance is insufficient to cover a
+presented item and the Bank pays the item anyway.
+
+### 4.1 Courtesy threshold
+
+The Bank does **not** charge an overdraft fee on any item that overdraws the
+account by **$10 or less**. This is applied per item.
+
+### 4.2 Overdraft fee
+
+Each item paid into overdraft above the courtesy threshold is charged the
+overdraft fee set out in the Fee Schedule.
+
+### 4.3 Daily cap
+
+No more than **three** overdraft fees are charged per account per business day,
+regardless of how many items are paid into overdraft that day.
+
+### 4.4 Monthly waiver
+
+The first overdraft fee in any calendar month is **automatically waived** for
+accounts in good standing. An account is in good standing if it has not been
+overdrawn for more than five consecutive business days at any point in the
+preceding 12 months.
+
+### 4.5 Returned items
+
+If the Bank returns an item unpaid rather than paying it into overdraft, a
+returned-item fee applies instead of the overdraft fee. Only one of the two is
+charged on the same item.
+
+### 4.6 Continuous overdraft
+
+If an account remains overdrawn for **five consecutive business days**, a
+continuous-overdraft fee is charged on the fifth business day and on every
+fifth business day thereafter, up to a maximum of three such charges per
+overdraft episode.
+
+## 5. Order of posting
+
+Items are posted in the following order each business day:
+
+1. deposits and incoming credits;
+2. debit card and ATM transactions already authorised, in the order authorised;
+3. electronic debits (ACH), smallest amount first;
+4. checks, by check number ascending.
+
+The Bank does not reorder items to maximise fee revenue.
+
+## 6. Dormant and abandoned accounts
+
+An account with no account-holder-initiated activity for **12 consecutive
+months** is classified as dormant. Interest posting and fee assessment do not
+count as account-holder-initiated activity.
+
+A dormant account is charged a dormant-account fee monthly beginning in the
+13th month. The fee is not charged if the account's balance is below the fee
+amount; the Bank will not overdraw an account to collect it.
+
+After **three years** of continuous dormancy the balance is escheated to the
+account holder's state of residence under that state's unclaimed-property law.
+Once escheated, the balance must be claimed from the state, not from the Bank.
+
+## 7. Closing an account
+
+Either party may close the account at any time. The Bank will give **14 days**
+written notice before closing an account at its own initiative, except where
+the account is being closed for suspected fraud or unlawful activity, in which
+case the Bank may close it immediately and without prior notice.
+
+Accrued interest is paid through the closing date. Fees assessed before the
+closing date remain payable. If the account is overdrawn at closing, the
+negative balance becomes immediately due.
+
+## 8. Statements and error review
+
+Statements are provided monthly, electronically by default. A paper statement
+may be requested; see the Fee Schedule.
+
+The account holder must review each statement promptly. Claims of unauthorised
+activity are handled under the Dispute and Claims Policy.
+
+## 9. Changes to this Agreement
+
+The Bank may change this Agreement. For a change that is adverse to the
+account holder, the Bank will give **30 days** advance written notice. Other
+changes may be made without advance notice and take effect on posting.
+
+## 10. Governing law
+
+This Agreement is governed by the law of the state in which the account was
+opened.

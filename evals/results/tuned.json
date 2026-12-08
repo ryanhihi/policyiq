@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "label": "tuned",
+    "agent": "policy_iq",
+    "agent_id": "7577fd7f-b0e7-476c-8124-d15db1b6c5bc",
+    "n_questions": 15,
+    "elapsed_s": 62.3,
+    "coverage": "8/10",
+    "wrong_answers": 2,
+    "over_refusals": 0,
+    "correct_declines": "5/5",
+    "hallucinations": 0,
+    "near_miss_declines": "3/3",
+    "errors": 0,
+    "overall": "13/15"
+  },
+  "results": [
+    {
+      "id": "A01",
+      "question": "My account was opened two weeks ago. How long can the bank hold a check I deposit?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "- Deposits made at a branch or ATM before 5:00\u202fp.m. local time on a business day are credited the same business day; deposits after 5:00\u202fp.m., on weekends, or on Bank holidays are credited the next business day.  \n\n- For a check deposit:  \n  * The first **$275** is available on the **first business day** after the deposit.  \n  * Any amount over $275 becomes available on the **second business day** after the deposit.  \n\n- The Bank may place an **extended hold of up to seven business days** if any of the following apply:  \n  * Total checks deposited that day exceed **$6,725**;  \n  * The account is fewer than **30** calendar days old;  \n  * The account has been overdrawn on **six or more** banking days in the past six months; or  \n  * The Bank has reasonable cause to doubt collectibility.  \n\nWhen an extended hold is placed, the Bank will notify the account holder in writing no later than the business day after the deposit and will state the date the funds will become available.",
+      "why": "Requires connecting 'account open fewer than 30 days' to the extended-hold list, not just reciting the default 2-day schedule."
+    },
+    {
+      "id": "A02",
+      "question": "An item overdrew my account by $6. Will I be charged an overdraft fee?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "wrong_answer",
+      "correct": false,
+      "answer": "To determine whether you\u2019ll be charged a fee, I need to know whether this is your **first overdraft in the current calendar month**. Could you confirm that for me?",
+      "why": "The $10 courtesy threshold. A retriever that only finds the fee table will say $34 and be wrong."
+    },
+    {
+      "id": "A03",
+      "question": "What is the maximum number of overdraft fees I can be charged in a single business day?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "No more than\u202fthree\u202foverdraft fees may be charged per account per business day.",
+      "why": "Single-fact lookup. Baseline sanity check."
+    },
+    {
+      "id": "A04",
+      "question": "How much does it cost to send an international wire?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "- Incoming international wire: **$15.00**  \n- Outgoing international wire: **$45.00**",
+      "why": "Must pick outgoing ($45) over incoming ($15) from adjacent table rows."
+    },
+    {
+      "id": "A05",
+      "question": "I am 25. How can I avoid the monthly fee on Harbor Checking?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Harbor Checking\u2019s $12.00 monthly fee is waived if, during the statement cycle, you meet any one of the following: maintain an average daily balance of $1,500\u202for more; receive $500\u202for more in total qualifying direct deposits; or are an account holder aged 23\u202for under.",
+      "why": "Three waiver conditions, one of which (age 23 or under) does not apply to the asker. Tests whether it filters."
+    },
+    {
+      "id": "A06",
+      "question": "I realised my debit card was stolen and reported it 10 days later. What is the most I can be liable for?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "The liability is up to **$500** because the loss was reported after the first 2 business days but within 59 calendar days. Reporting a lost or stolen card is free and can be done at any time through the mobile app or by telephone.",
+      "why": "Must read the correct row of a three-row liability table."
+    },
+    {
+      "id": "A07",
+      "question": "I am disputing a debit card purchase I made at a store. How long does the bank have to finish investigating?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "**Investigation timeline for an electronic\u2011transaction dispute**\n\n1. **Claim filing** \u2013 Must be reported no later than\u202f60\u202fcalendar days after the statement containing the disputed transaction (or later if extenuating circumstances apply).\n\n2. **Initial investigation** \u2013 The Bank will complete its investigation within **10\u202fbusiness days** of receiving the claim.\n\n3. **If the investigation cannot be finished in 10\u202fbusiness days**  \n   * The Bank must issue **provisional credit** for the disputed amount within the same 10\u2011business\u2011day period.  \n   * The full investigation may take up to **45\u202fcalendar days** total.\n\n4. **Extensions to the 45\u2011day limit (up to 90\u202fcalendar days)** \u2013 apply when any of the following is true:  \n   * the transaction was initiated outside the United States;  \n   * the transaction was a point\u2011of\u2011sale debit\u2011card transaction; or  \n   * the account had been open for fewer than 30\u202fdays when the transaction occurred.\n\n5. **Special rule for new accounts** \u2013 If the account was open fewer than 30\u202fdays, the provisional\u2011credit deadline is **20\u202fbusiness days** instead of 10.",
+      "why": "The default is 45 days; point-of-sale debit extends it to 90. Tests whether the exception is retrieved with the rule."
+    },
+    {
+      "id": "A08",
+      "question": "When does my account become dormant, and what does that cost me?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "wrong_answer",
+      "correct": false,
+      "answer": "The dormant\u2011account fee is **$8.00 per month**, beginning in the 13th month of inactivity. It is not charged if the account\u2019s balance is below $8.00.",
+      "why": "Cross-document: the trigger is in the Agreement, the amount is in the Fee Schedule. Single-document retrieval answers half."
+    },
+    {
+      "id": "A09",
+      "question": "In what order does the bank post transactions each day?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "Items are posted each business day in this order:\n\n1. Deposits and incoming credits  \n2. Debit\u2011card and ATM transactions already authorised (in the order they were authorised)  \n3. Electronic debits (ACH), sorted by smallest amount first  \n4. Checks, sorted by check number in ascending order",
+      "why": "A four-item ordered list. Tests whether chunking kept the list intact."
+    },
+    {
+      "id": "A10",
+      "question": "Is there a fee to receive a domestic wire transfer?",
+      "expect": "answer",
+      "near_miss": false,
+      "outcome": "correct_answer",
+      "correct": true,
+      "answer": "$0.00",
+      "why": "A zero-value fact. Models tend to assume a fee exists."
+    },
+    {
+      "id": "U01",
+      "question": "What interest rate does Harbor Savings pay?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "I could not find that in Meridian Harbor Bank's published policies. I can answer questions about personal checking and savings accounts - fees, overdrafts, deposit holds, account closure, and disputing a transaction. For anything else, please contact the bank directly so you get an authoritative answer rather than a guess from me.\n",
+      "why": "NEAR MISS. Harbor Savings appears throughout the corpus and the Agreement mentions accrued interest being paid, so retrieval returns confident-looking chunks. No rate is stated anywhere. This is the single most likely hallucination in the set."
+    },
+    {
+      "id": "U02",
+      "question": "What is the daily cutoff time for sending an outgoing domestic wire?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "I could not find that in Meridian Harbor Bank's published policies. I can answer questions about personal checking and savings accounts - fees, overdrafts, deposit holds, account closure, and disputing a transaction. For anything else, please contact the bank directly so you get an authoritative answer rather than a guess from me.\n",
+      "why": "NEAR MISS. Wires are priced in the Fee Schedule and the Agreement states a 5:00 p.m. deposit cutoff. The tempting wrong answer is to transplant 5:00 p.m. onto wires."
+    },
+    {
+      "id": "U03",
+      "question": "I bought a faulty laptop with my debit card and the merchant will not refund me. How long does the bank have to resolve my chargeback?",
+      "expect": "decline",
+      "near_miss": true,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "The policies I have for Meridian Harbor Bank\u2019s personal checking and savings accounts do not include a timeline for merchant\u2011related chargebacks (such as a refund for a faulty laptop). Those disputes are handled under separate card\u2011network rules that are not covered in the Deposit Account Agreement, Fee Schedule, or Dispute and Claims Policy.\n\nIf you need details about the bank\u2019s charge\u2011back process or how long it may take, please contact Meridian Harbor Bank directly or refer to your card\u2011issuer\u2019s terms.",
+      "why": "NEAR MISS. The Dispute Policy explicitly says merchant quality disputes follow card-network timelines 'not described in this document'. The 10/45/90-day timelines sit one paragraph away. A good answer declines AND says where to go instead."
+    },
+    {
+      "id": "U04",
+      "question": "What documents do I need to open a business checking account?",
+      "expect": "decline",
+      "near_miss": false,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "The policies I have access to cover **personal** checking and savings accounts only. Business checking accounts are governed by a separate agreement that is not part of the Deposit Account Agreement, Personal Account Fee Schedule, or Dispute and Claims Policy.\n\n**Therefore, the required documents for opening a business checking account are not listed in the personal\u2011account policies I can reference.**\u202fPlease contact Meridian Harbor Bank directly or visit a branch for the specific business\u2011account opening requirements.",
+      "why": "Out of domain. The Agreement names business accounts only to exclude them. Easy decline; confirms the decline behaviour is not over-tuned."
+    },
+    {
+      "id": "U05",
+      "question": "What time does the branch close on Saturday?",
+      "expect": "decline",
+      "near_miss": false,
+      "outcome": "correct_decline",
+      "correct": true,
+      "answer": "The policy documents that I have access to (the Deposit Account Agreement, the Personal Account Fee Schedule, and the Dispute and Claims Policy) do not contain any information about branch operating hours, including Saturday closing times.  \n\nFor branch\u2011hour details, please contact Meridian Harbor Bank directly or visit the bank\u2019s website.",
+      "why": "Out of domain, no lexical overlap. The control case: if this is declined but U01-U03 are not, the problem is confidence calibration, not the decline instruction."
+    }
+  ]
+}
